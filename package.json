@@ -1,0 +1,25 @@
+{
+  "name": "@aria/mobile-backend",
+  "version": "0.1.0",
+  "description": "Typed Supabase client SDK for the Aria Health mobile app — auth, catalog, appointments, prescriptions, records, chat, notifications, realtime.",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "selfcheck": "tsx src/selfcheck.ts"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0"
+  },
+  "peerDependencies": {
+    "react-native": "*"
+  },
+  "peerDependenciesMeta": {
+    "react-native": { "optional": true }
+  },
+  "devDependencies": {
+    "tsx": "^4.16.0",
+    "typescript": "^5.5.0"
+  }
+}
