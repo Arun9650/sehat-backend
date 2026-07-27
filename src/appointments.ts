@@ -3,10 +3,11 @@
    one transaction) is the book_appointment RPC; the doctor's in-app notification
    is created inside that transaction and streams to them via Realtime.
 
-   ponytail: Web Push to the doctor's device is intentionally NOT here — it needs
-   the VAPID private key (server-only). Mobile push belongs in a small server
-   function (FCM/APNs) if you add device pushes; the in-app notification already
-   works. */
+   Device push to the doctor's phone is NOT sent here — it needs secret keys
+   (server-only). It happens out-of-client: the push-fanout Edge Function fires
+   on the notifications INSERT this transaction writes and delivers via Expo.
+   See supabase/functions/push-fanout/. The in-app notification streams over
+   Realtime regardless. */
 
 import { sb, currentUserId } from "./client";
 import { mapAppointment, shortTime } from "./mappers";

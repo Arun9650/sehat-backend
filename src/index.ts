@@ -12,6 +12,7 @@ export * as prescriptions from "./prescriptions";
 export * as records from "./records";
 export * as chat from "./chat";
 export * as notifications from "./notifications";
+export * as push from "./push";
 export * as profile from "./profile";
 export * as realtime from "./realtime";
 
